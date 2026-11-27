@@ -1,3 +1,48 @@
+import pytest
+from app.biblioteca.emprestimo import calcular_multa_atraso;
+
+def test_limite_de_fronteira_minimo():
+    resultado = calcular_multa_atraso(0.0)
+    assert resultado == 0
+
+
+def test_limite_de_fronteira_um():
+    resultado = calcular_multa_atraso(1)
+    assert resultado == 1.5
+
+    
+def test_limite_de_fronteira_sete():
+    resultado = calcular_multa_atraso(7)
+    assert resultado == 10.5
+
+
+def test_limite_de_fronteira_maximo():
+    resultado = calcular_multa_atraso(8)
+    assert resultado == 29.0
+
+
+def test_atraso_leve():
+    resultado = calcular_multa_atraso(4)
+    assert resultado == 6
+
+
+def test_atraso_prolongado():
+    resultado = calcular_multa_atraso(10)
+    assert resultado == 35
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # ==============================================================================
 # PROVA PRATICA DE QTS (4 BIMESTRE): DESENVOLVIMENTO GUIADO POR TESTES (TDD)
 #
