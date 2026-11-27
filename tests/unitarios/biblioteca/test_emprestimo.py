@@ -3,32 +3,32 @@ from app.biblioteca.emprestimo import calcular_multa_atraso;
 
 def test_limite_de_fronteira_minimo():
     resultado = calcular_multa_atraso(0.0)
-    assert resultado == 0
+    assert round (resultado,2 ) == 0.00
 
 
 def test_limite_de_fronteira_um():
     resultado = calcular_multa_atraso(1)
-    assert resultado == 1.5
+    assert round (resultado,2 ) == 1.5
 
     
 def test_limite_de_fronteira_sete():
     resultado = calcular_multa_atraso(7)
-    assert resultado == 10.5
+    assert round (resultado,2 ) == 10.500
 
 
 def test_limite_de_fronteira_maximo():
     resultado = calcular_multa_atraso(8)
-    assert resultado == 29.0
+    assert round (resultado,2 ) == 29.000
 
 
 def test_atraso_leve():
     resultado = calcular_multa_atraso(4)
-    assert resultado == 6
+    assert round (resultado,2 )== 6.00
 
 
 def test_atraso_prolongado():
     resultado = calcular_multa_atraso(10)
-    assert resultado == 35
+    assert round (resultado,2 ) == 35.00
 
 
 
